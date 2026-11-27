@@ -1,22 +1,40 @@
- # Shop Website
+# Form & Field Storefront
 
-A simple storefront for browsing products and making it easy for customers to shop online.
+Responsive storefront with a small Node.js server and a first-party JSON API. No external packages or API keys are required.
 
 ## Features
 
-- Browse and discover products
-- View product details, prices, and images
-- Add items to a shopping cart
+- Product catalog loaded from the server
+- Per-browser shopping bag with quantity changes and removal
 - Responsive layout for desktop and mobile screens
+- Same-origin API, so no CORS or third-party credentials are needed
 
 ## Getting Started
 
-Open the project in your preferred code editor. To preview the site, run it using the development workflow for the technologies configured in this project, or open its main HTML page if it is a static site.
+Requires Node.js 20 or later. From the project folder run:
+
+```sh
+npm start
+```
+
+Then open `http://localhost:3000`. To use another port, set the `PORT` environment variable. Run the API tests with `npm test`.
+
+## API
+
+- `GET /health` - server health check
+- `GET /api/products` - product catalog
+- `GET /api/cart` - current browser's bag
+- `POST /api/cart/items` - add an item (`{"productId":"linen-tote","quantity":1}`)
+- `PATCH /api/cart/items/:productId` - set item quantity (`{"quantity":2}`)
+- `DELETE /api/cart/items/:productId` - remove an item
+- `DELETE /api/cart` - empty the bag
+
+Cart data is held in server memory and is cleared when the server restarts. This is a working local/demo integration, not a production checkout.
 
 ## Customization
 
-Update the product catalog, images, branding, and store information to match your shop. Configure checkout and payment processing with a trusted provider before accepting orders.
+Update the catalog in `index.js` and the matching product-art styles in `styles.css`. The current illustrated product visuals are CSS shapes. Connect a database and a trusted payment provider before accepting real orders; no payment details are collected by this demo.
 
 ## Deployment
 
-Build or publish the project using a hosting service that supports its technology stack. Before launch, test the site on mobile and desktop, verify product information and links, and confirm that checkout works securely.
+Deploy with a Node.js host, then verify the product catalog and cart on desktop and mobile. Add durable storage, production session management, and payment processing before using it as a live shop.
